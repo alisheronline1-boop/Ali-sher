@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Syedanwala Boys Higher Secondary School is a free NGO-run educational institute for boys in Syedanwala, Kasur, Punjab, Pakistan." />
+  <title>SBHSS Syedanwala | Free Education for Boys</title>
+  <style>
+    :root {
+      --ink: #1f2a24;
+      --muted: #657168;
+      --line: #dfe5de;
+      --paper: #fbfcfa;
+      --sage: #e8efe7;
+      --sage-dark: #385c48;
+      --accent: #b98239;
+      --white: #ffffff;
+      --shadow: 0 14px 42px rgba(31, 42, 36, 0.08);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .container { width: min(1140px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--sage-dark);
+      font-size: 0.73rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; line-height: 1.08; }
+    h2 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -0.04em; }
+    .section { padding: 104px 0; }
+    .section-heading { max-width: 680px; margin-bottom: 48px; }
+    .section-heading p { color: var(--muted); margin: 16px 0 0; font-size: 1.05rem; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 99px; padding: 12px 20px; font-weight: 750; font-size: 0.88rem;
+      transition: 0.25s ease;
+    }
+    .pill.primary { background: var(--sage-dark); color: #fff; border: 1px solid var(--sage-dark); }
+    .pill.primary:hover { background: #294a37; transform: translateY(-2px); }
+    .pill.outline { border: 1px solid #b9c7ba; color: var(--ink); }
+    .pill.outline:hover { background: #fff; border-color: var(--sage-dark); }
+    .pill.light { color: white; border: 1px solid rgba(255,255,255,.45); }
+    .pill.light:hover { background: rgba(255,255,255,.1); }
+
+    /* Navigation */
+    .top-note { background: var(--ink); color: #edf2eb; font-size: 0.76rem; }
+    .top-note .container { min-height: 34px; display: flex; justify-content: space-between; align-items: center; }
+    .top-note strong { color: #fff; }
+    header { background: rgba(251,252,250,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px); }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 225px; }
+    .mark {
+      width: 42px; height: 42px; border-radius: 50%; background: var(--sage-dark); color: #fff;
+      display: grid; place-items: center; font-family: var(--serif); font-weight: bold; font-size: 1rem;
+      position: relative; flex-shrink: 0;
+    }
+    .mark::after { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+    .brand-copy b { display: block; font-size: 0.88rem; line-height: 1.1; letter-spacing: -0.02em; }
+    .brand-copy span { display: block; color: var(--muted); font-size: 0.66rem; margin-top: 2px; letter-spacing: .04em; }
+    .nav-links { display: flex; align-items: center; gap: 25px; color: #4e5a51; font-weight: 650; font-size: .84rem; }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-donate { padding: 9px 15px; font-size: .78rem; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font-size: 1.5rem; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 92px 0 82px; background: linear-gradient(135deg, #f5f8f3 0%, #e9f0e7 100%); }
+    .hero::before {
+      content: ""; position: absolute; width: 560px; height: 560px; right: -180px; top: -245px;
+      border: 1px solid rgba(56,92,72,.16); border-radius: 50%; box-shadow: 0 0 0 45px rgba(56,92,72,.05), 0 0 0 90px rgba(56,92,72,.035);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 75px; align-items: center; position: relative; }
+    .hero h1 { font-size: clamp(3rem, 6.3vw, 5.4rem); max-width: 750px; letter-spacing: -0.065em; margin: 18px 0 23px; }
+    .hero h1 em { color: var(--sage-dark); font-style: normal; }
+    .hero-lead { max-width: 620px; font-size: 1.1rem; color: #566259; margin-bottom: 30px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-side { padding: 30px; background: rgba(255,255,255,.67); border: 1px solid rgba(255,255,255,.9); box-shadow: var(--shadow); }
+    .urdu { font-family: "Noto Nastaliq Urdu", "Noto Naskh Arabic", serif; direction: rtl; color: var(--sage-dark); font-size: 1.38rem; text-align: right; line-height: 1.9; margin-bottom: 18px; }
+    .hero-side p { color: var(--muted); font-size: .91rem; margin-bottom: 20px; }
+    .hero-badges { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+    .hero-badges div { padding: 13px 8px 0 0; }
+    .hero-badges div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+    .hero-badges b { display: block; color: var(--sage-dark); font-size: .86rem; }
+    .hero-badges small { color: var(--muted); font-size: .72rem; }
+
+    .trust-strip { border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item { min-height: 90px; padding: 21px 26px; display: flex; align-items: center; gap: 13px; border-right: 1px solid var(--line); }
+    .trust-item:last-child { border: 0; }
+    .trust-icon { color: var(--accent); font-size: 1.35rem; }
+    .trust-item b { display: block; font-size: .82rem; }
+    .trust-item span { display: block; font-size: .72rem; color: var(--muted); }
+
+    /* About */
+    .about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: center; }
+    .principle-card { padding: 44px 39px; background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+    .principle-card::after { content: "SBHSS"; position: absolute; right: -18px; bottom: -37px; font-family: var(--serif); font-size: 6rem; color: rgba(255,255,255,.06); }
+    .principle-card .eyebrow { color: #b9d1bb; }
+    .principle-card blockquote { font-family: var(--serif); font-size: 1.75rem; line-height: 1.25; margin: 23px 0 25px; position: relative; }
+    .principle-card cite { font-size: .8rem; color: #b5c4b8; font-style: normal; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 30px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .fact { min-height: 108px; padding: 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .fact strong { color: var(--sage-dark); display: block; font-family: var(--serif); font-size: 1.48rem; font-weight: 500; line-height: 1.1; }
+    .fact span { display: block; color: var(--muted); font-size: .78rem; margin-top: 5px; }
+
+    /* academics */
+    .academics { background: #f3f6f2; }
+    .program-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .program { background: white; padding: 32px; border: 1px solid var(--line); transition: transform .25s, box-shadow .25s; }
+    .program:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .program-label { color: var(--accent); text-transform: uppercase; letter-spacing: .11em; font-size: .7rem; font-weight: 800; }
+    .program h3 { font-family: var(--serif); font-size: 1.65rem; font-weight: 500; margin: 8px 0 18px; }
+    .program ul { padding: 0; list-style: none; margin: 0; display: grid; gap: 8px; }
+    .program li { color: var(--muted); font-size: .91rem; display: flex; gap: 9px; align-items: baseline; }
+    .program li::before { content: "—"; color: var(--sage-dark); }
+    .program-note { margin-top: 20px; padding: 20px 24px; background: #e5eee4; color: #395842; font-size: .9rem; border-left: 3px solid var(--sage-dark); }
+
+    /* facilities */
+    .facilities-layout { display: grid; grid-template-columns: 1fr 1.55fr; gap: 60px; align-items: start; }
+    .facility-intro { position: sticky; top: 110px; }
+    .facility-intro p { color: var(--muted); font-size: 1.02rem; }
+    .free-seal { margin-top: 27px; width: 145px; height: 145px; display: grid; place-items: center; text-align: center; border: 1px solid var(--accent); border-radius: 50%; color: var(--accent); transform: rotate(-8deg); }
+    .free-seal span { display: block; font-size: .65rem; letter-spacing: .13em; text-transform: uppercase; }
+    .free-seal b { display: block; font-family: var(--serif); font-size: 2rem; line-height: .95; }
+    .facility-list { border-top: 1px solid var(--line); }
+    .facility { padding: 20px 5px; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 15px; }
+    .facility-num { font-family: var(--serif); font-size: 1.4rem; color: #aab8aa; }
+    .facility h3 { margin: 0; font-size: 1rem; letter-spacing: -.02em; }
+    .facility p { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
+    .included { color: var(--sage-dark); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+
+    /* admissions */
+    .admissions { background: var(--sage-dark); color: #fff; }
+    .admissions .eyebrow { color: #c3d7c4; }
+    .admissions h2 { max-width: 600px; }
+    .admission-top { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 45px; }
+    .admission-top p { color: #d1ddd2; max-width: 410px; margin: 0; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.28); }
+    .step { padding: 30px 28px 27px 0; border-right: 1px solid rgba(255,255,255,.28); margin-right: 28px; }
+    .step:last-child { border-right: 0; }
+    .step-no { font-family: var(--serif); color: #d4ad78; font-size: 2rem; }
+    .step h3 { margin: 8px 0; font-size: 1.03rem; }
+    .step p { color: #d0ddd2; font-size: .86rem; margin: 0; }
+    .admission-bottom { margin-top: 20px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.28); display: flex; justify-content: space-between; gap: 18px; align-items: center; color: #d9e4da; font-size: .84rem; }
+
+    /* donation */
+    .donation { background: #fff; }
+    .donate-panel { background: #f3f6f1; padding: 58px; display: grid; grid-template-columns: 1fr .8fr; gap: 70px; }
+    .donate-copy h2 { margin: 15px 0; }
+    .donate-copy p { color: var(--muted); max-width: 560px; }
+    .donation-options { margin-top: 25px; display: grid; gap: 10px; }
+    .donation-options div { display: flex; gap: 11px; align-items: center; color: #465249; font-size: .88rem; }
+    .check { color: var(--sage-dark); font-weight: bold; }
+    .support-card { background: #fff; border: 1px solid var(--line); padding: 30px; box-shadow: 0 12px 26px rgba(31,42,36,.06); }
+    .support-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin: 0 0 5px; }
+    .support-card p { color: var(--muted); font-size: .85rem; margin-bottom: 18px; }
+    .amount { color: var(--sage-dark); font-family: var(--serif); font-size: 2.25rem; line-height: 1; margin-bottom: 2px; }
+    .per { color: var(--muted); font-size: .75rem; margin-bottom: 20px; }
+    .support-card hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+    .receipt { font-size: .78rem; color: var(--muted); }
+
+    /* contact */
+    .contact-grid { display: grid; grid-template-columns: 1fr .95fr; gap: 68px; }
+    .contact-list { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .contact-row { background: white; padding: 17px 20px; display: grid; grid-template-columns: 110px 1fr; gap: 15px; align-items: center; }
+    .contact-row span { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; }
+    .contact-row a, .contact-row p { font-size: .9rem; margin: 0; color: #39463d; }
+    .contact-row a:hover { color: var(--sage-dark); text-decoration: underline; }
+    .map-card { min-height: 345px; background: #e8eee6; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .map-card::before, .map-card::after { content: ""; position: absolute; border: 1px solid rgba(56,92,72,.18); border-radius: 50%; }
+    .map-card::before { width: 430px; height: 250px; transform: rotate(-23deg); top: -70px; left: -80px; }
+    .map-card::after { width: 370px; height: 460px; transform: rotate(35deg); bottom: -230px; right: -80px; }
+    .map-content { z-index: 1; width: 240px; text-align: center; padding: 25px; background: rgba(255,255,255,.88); box-shadow: var(--shadow); }
+    .pin { font-size: 1.7rem; color: var(--accent); }
+    .map-content h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 500; margin: 4px 0; }
+    .map-content p { color: var(--muted); font-size: .78rem; margin: 0 0 15px; }
+    .map-link { color: var(--sage-dark); font-size: .77rem; font-weight: 800; border-bottom: 1px solid currentColor; }
+
+    footer { background: var(--ink); color: #cad6cc; padding: 34px 0; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { display: flex; gap: 10px; align-items: center; }
+    .footer-brand .mark { width: 32px; height: 32px; font-size: .75rem; }
+    .footer-brand b { display: block; color: #fff; font-size: .8rem; }
+    .footer-brand small, footer p { color: #9bac9f; font-size: .71rem; margin: 2px 0 0; }
+    .footer-right { text-align: right; }
+    .footer-right a { color: #d8e8da; font-size: .76rem; font-weight: 700; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; background: rgba(16,28,20,.65); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100; }
+    .modal.show { display: flex; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .modal-box { background: #fff; width: min(500px, 100%); padding: 35px; position: relative; box-shadow: 0 24px 70px rgba(0,0,0,.24); }
+    .close { position: absolute; top: 11px; right: 15px; border: 0; background: transparent; font-size: 1.6rem; color: var(--muted); }
+    .modal-box h2 { font-size: 2rem; margin: 8px 0; }
+    .modal-box p { color: var(--muted); font-size: .9rem; }
+    .form-grid { display: grid; gap: 12px; margin-top: 20px; }
+    .form-grid input, .form-grid textarea { width: 100%; padding: 12px; border: 1px solid var(--line); background: #fbfcfa; outline-color: var(--sage-dark); }
+    .form-grid textarea { height: 80px; resize: vertical; }
+    .form-message { display: none; color: var(--sage-dark); font-size: .85rem; font-weight: 700; margin: 13px 0 0; }
+    .form-message.show { display: block; }
+
+    @media (max-width: 850px) {
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; width: 100%; background: #fff; padding: 18px 20px 22px; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .hero { padding: 68px 0; }
+      .hero-grid, .about-grid, .facilities-layout, .contact-grid, .donate-panel { grid-template-columns: 1fr; gap: 40px; }
+      .hero-side { max-width: 500px; }
+      .facility-intro { position: static; }
+      .donate-panel { padding: 38px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .trust-item:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 580px) {
+      .container { width: min(100% - 30px, 1140px); }
+      .top-note .container { justify-content: center; text-align: center; }
+      .top-note span:last-child { display: none; }
+      .nav { height: 67px; }
+      .nav-links { top: 67px; }
+      .brand { min-width: 0; }
+      .brand-copy span { display: none; }
+      .hero h1 { font-size: 3.05rem; }
+      .hero-side { padding: 23px; }
+      .section { padding: 70px 0; }
+      .program-grid, .steps { grid-template-columns: 1fr; }
+      .program { padding: 26px; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .fact { padding: 15px; }
+      .facility { grid-template-columns: 30px 1fr; }
+      .included { grid-column: 2; }
+      .admission-top, .admission-bottom { display: block; }
+      .admission-top p { margin-top: 15px; }
+      .step { margin-right: 0; padding: 23px 0; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.28); }
+      .step:last-child { border-bottom: 0; }
+      .admission-bottom .pill { margin-top: 16px; }
+      .donate-panel { padding: 29px 22px; margin: 0 -2px; }
+      .contact-row { grid-template-columns: 1fr; gap: 3px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-note">
+    <div class="container">
+      <span><strong>Admissions open every February</strong> for deserving boys from Syedanwala & nearby villages.</span>
+      <span>BISE Lahore Affiliated</span>
+    </div>
+  </div>
+
+  <header>
+    <nav class="container nav">
+      <a href="#home" class="brand" aria-label="SBHSS Syedanwala home">
+        <span class="mark">S</span>
+        <span class="brand-copy">
+          <b>Syedanwala Boys HSS</b>
+          <span>Knowledge · Character · Service</span>
+        </span>
+      </a>
+      <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#academics">Academics</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+        <a href="#donate" class="pill primary nav-donate">Support Education</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">A non-profit school for boys</span>
+          <h1>Every boy deserves a <em>future.</em></h1>
+          <p class="hero-lead">A completely free, NGO-run educational institute in Village Syedanwala—providing quality Matriculation and Intermediate education with dignity, care, and opportunity.</p>
+          <div class="hero-actions">
+            <a href="#admissions" class="pill primary">Admission Information</a>
+            <a href="#donate" class="pill outline">Sponsor a Student</a>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <div class="urdu">تعلیم سب کے لیے، بہتر مستقبل کے لیے</div>
+          <p>Syedanwala Boys Higher Secondary School supports deserving students from Syedanwala and surrounding villages—at no cost to their families.</p>
+          <div class="hero-badges">
+            <div><b>Grades 6–12</b><small>Matric & Intermediate</small></div>
+            <div><b>100% Free</b><small>No hidden charges</small></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">◈</span><div><b>NGO Run</b><span>Non-profit institution</span></div></div>
+        <div class="trust-item"><span class="trust-icon">✓</span><div><b>BISE Lahore</b><span>Board affiliated</span></div></div>
+        <div class="trust-item"><span class="trust-icon">◌</span><div><b>Urdu + English</b><span>Medium of instruction</span></div></div>
+        <div class="trust-item"><span class="trust-icon">♥</span><div><b>Free for All</b><span>Education & essentials</span></div></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-grid">
+        <div class="principle-card">
+          <span class="eyebrow">Our purpose</span>
+          <blockquote>“Education is not a privilege. It is a foundation for a stronger community.”</blockquote>
+          <cite>— Syedanwala Boys Higher Secondary School</cite>
+        </div>
+        <div>
+          <span class="eyebrow">About SBHSS Syedanwala</span>
+          <h2>Learning that reaches every deserving child.</h2>
+          <p style="color:var(--muted); margin-bottom:0;">Located in Village Syedanwala, Tehsil Kot Radha Kishan, District Kasur, our school is built on a simple commitment: financial hardship must never stand between a boy and his education. We offer a safe, structured, values-led environment from Grade 6 through Intermediate.</p>
+          <div class="facts">
+            <div class="fact"><strong>6th–12th</strong><span>Classes offered</span></div>
+            <div class="fact"><strong>BISE Lahore</strong><span>Examination board</span></div>
+            <div class="fact"><strong>Urdu + English</strong><span>Medium of instruction</span></div>
+            <div class="fact"><strong>2019</strong><span>Science Mela with Khwarizmi Science Society</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section academics" id="academics">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Academic programs</span>
+          <h2>A clear path from school to possibility.</h2>
+          <p>All academic programs and examinations are conducted under the Board of Intermediate & Secondary Education, Lahore.</p>
+        </div>
+        <div class="program-grid">
+          <article class="program">
+            <div class="program-label">Secondary level · Grades 9–10</div>
+            <h3>Matriculation</h3>
+            <ul>
+              <li>Matric Science Group</li>
+              <li>Matric Arts Group</li>
+              <li>Focused BISE Lahore board preparation</li>
+              <li>Strong foundations in core subjects</li>
+            </ul>
+          </article>
+          <article class="program">
+            <div class="program-label">Higher Secondary · Grades 11–12</div>
+            <h3>Intermediate</h3>
+            <ul>
+              <li>FSc Pre-Medical & Pre-Engineering</li>
+              <li>FA General</li>
+              <li>ICS — Intermediate in Computer Science</li>
+              <li>I.Com — Intermediate in Commerce</li>
+            </ul>
+          </article>
+        </div>
+        <div class="program-note">Beyond the classroom: students also receive board preparation classes, career counseling, computer skills training, and English spoken classes.</div>
+      </div>
+    </section>
+
+    <section class="section" id="facilities">
+      <div class="container facilities-layout">
+        <div class="facility-intro">
+          <span class="eyebrow">Everything included</span>
+          <h2>Free means free.</h2>
+          <p>There is no tuition fee and no hidden charge. Essential learning resources, meals, and school support are provided to help every student attend and thrive.</p>
+          <div class="free-seal"><div><span>Education is</span><b>100%</b><span>Free of Cost</span></div></div>
+        </div>
+        <div class="facility-list">
+          <div class="facility"><div class="facility-num">01</div><div><h3>Education, books & uniform</h3><p>Free education, books, copies, stationery, and two uniform sets per year.</p></div><span class="included">Included</span></div>
+          <div class="facility"><div class="facility-num">02</div><div><h3>Daily nourishment</h3><p>Breakfast, lunch, and tea are provided for students.</p></div><span class="included">Included</span></div>
+          <div class="facility"><div class="facility-num">03</div><div><h3>Science & computer learning</h3><p>Physics, Chemistry and Biology labs, plus a computer lab with internet access.</p></div><span class="included">Included</span></div>
+          <div class="facility"><div class="facility-num">04</div><div><h3>Library & character building</h3><p>Library with Islamic and general books, clean drinking water, and a school mosque.</p></div><span class="included">Included</span></div>
+          <div class="facility"><div class="facility-num">05</div><div><h3>Sports & transport</h3><p>Cricket and football ground, with transport support for nearby villages.</p></div><span class="included">Included</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section admissions" id="admissions">
+      <div class="container">
+        <div class="admission-top">
+          <div>
+            <span class="eyebrow">Admissions</span>
+            <h2>Begin the journey this February.</h2>
+          </div>
+          <p>Admissions are held every February. Boys from Syedanwala and nearby villages are welcome; deserving students are given priority.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-no">01</div><h3>Check eligibility</h3><p>Applicants should be boys from Syedanwala or surrounding villages seeking quality schooling from Grade 6 to 12.</p></div>
+          <div class="step"><div class="step-no">02</div><h3>Prepare documents</h3><p>Please bring the student's B-Form, two passport-size photographs, and previous result card.</p></div>
+          <div class="step"><div class="step-no">03</div><h3>Visit the school office</h3><p>Apply in person during office hours. Admission, education, and facilities are completely free.</p></div>
+        </div>
+        <div class="admission-bottom">
+          <span><strong>Fee:</strong> 100% FREE for every student. No tuition fee. No hidden charges.</span>
+          <a href="tel:+923284949899" class="pill light">Call for Admission Enquiry</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section donation" id="donate">
+      <div class="container">
+        <div class="donate-panel">
+          <div class="donate-copy">
+            <span class="eyebrow">Donation & support</span>
+            <h2>Support a child's education today.</h2>
+            <p>SBHSS Syedanwala runs completely on donations. Your contribution helps us keep education, meals, uniforms, books, labs, and transport free for deserving students.</p>
+            <div class="donation-options">
+              <div><span class="check">✓</span> Zakat & Sadqa accepted for deserving students</div>
+              <div><span class="check">✓</span> General donations for buildings, labs & facilities</div>
+              <div><span class="check">✓</span> In-kind donations: books, computers, sports items & uniform cloth</div>
+              <div><span class="check">✓</span> Official donation receipts for all donors</div>
+            </div>
+          </div>
+          <aside class="support-card">
+            <h3>Sponsor a Student</h3>
+            <p>One monthly commitment can cover a student's essential educational support.</p>
+            <div class="amount">Rs. 5,000</div>
+            <div class="per">per student · per month</div>
+            <hr>
+            <p class="receipt">Covers food, books, copies, stationery, and uniform support. Bank details are available on request.</p>
+            <button class="pill primary" id="donateButton">I Want to Support</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Visit or contact us</span>
+          <h2>We would be glad to hear from you.</h2>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-list">
+            <div class="contact-row"><span>Address</span><p>Syedanwala Boys Higher Secondary School, Village Syedanwala, Tehsil Kot Radha Kishan, District Kasur, Punjab, Pakistan</p></div>
+            <div class="contact-row"><span>Phone</span><a href="tel:+923284949899">0328-4949899</a></div>
+            <div class="contact-row"><span>WhatsApp</span><a href="https://wa.me/923284949899" target="_blank" rel="noopener">0328-4949899</a></div>
+            <div class="contact-row"><span>Email</span><a href="mailto:sbhsssyedanwala@gmail.com">sbhsssyedanwala@gmail.com</a></div>
+            <div class="contact-row"><span>Office hours</span><p>8:00 AM to 2:00 PM · Monday to Saturday</p></div>
+          </div>
+          <div class="map-card">
+            <div class="map-content">
+              <div class="pin">●</div>
+              <h3>Syedanwala, Kasur</h3>
+              <p>Punjab, Pakistan</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Syedanwala%2C+Kasur%2C+Pakistan" target="_blank" rel="noopener">Open in Google Maps →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="mark">S</span>
+        <div><b>SBHSS Syedanwala</b><small>Knowledge · Character · Service</small></div>
+      </div>
+      <div class="footer-right">
+        <a href="#home">Back to top ↑</a>
+        <p>© 2025 Syedanwala Boys Higher Secondary School · A non-profit educational institute.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="donationModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close dialog">×</button>
+      <span class="eyebrow">Make a difference</span>
+      <h2 id="modalTitle">Support SBHSS</h2>
+      <p>Share your contact details and the school team will provide bank details and donation guidance.</p>
+      <form id="supportForm" class="form-grid">
+        <input type="text" placeholder="Your name" required />
+        <input type="tel" placeholder="Phone or WhatsApp number" required />
+        <input type="text" placeholder="Donation interest (e.g. Sponsor a Student)" />
+        <textarea placeholder="Optional message"></textarea>
+        <button type="submit" class="pill primary">Send Support Request</button>
+      </form>
+      <div class="form-message" id="formMessage">Thank you for your interest. Please contact the school at 0328-4949899 to complete your donation request.</div>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', open);
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+
+    const modal = document.getElementById('donationModal');
+    const donateButton = document.getElementById('donateButton');
+    const closeModal = document.getElementById('closeModal');
+    donateButton.addEventListener('click', () => modal.classList.add('show'));
+    closeModal.addEventListener('click', () => modal.classList.remove('show'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('show'); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('show'); });
+    document.getElementById('supportForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formMessage').classList.add('show');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
